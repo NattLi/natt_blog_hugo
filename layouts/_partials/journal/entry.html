@@ -5,10 +5,27 @@
             <div class="journal-entry-image">
                 <img src="{{ .Permalink }}" alt="" loading="lazy" decoding="async">
             </div>
+        {{ else }}
+            <div class="journal-entry-image journal-entry-image-empty" aria-hidden="true">
+                <span class="journal-pixel-mark"></span>
+            </div>
         {{ end }}
         <div class="journal-entry-copy">
-            {{ partial "journal/meta.html" . }}
             <h3>{{ .Title }}</h3>
+            {{ with .Description | default .Plain }}
+                <p class="journal-entry-excerpt">{{ . | truncate 110 }}</p>
+            {{ end }}
+            <div class="journal-entry-tags" aria-label="文章分类和标签">
+                {{ with .GetTerms "categories" }}
+                    <span class="journal-entry-tag journal-entry-tag-category">{{ (index . 0).LinkTitle }}</span>
+                {{ else }}
+                    <span class="journal-entry-tag journal-entry-tag-category">随笔</span>
+                {{ end }}
+                {{ range first 2 (.GetTerms "tags") }}
+                    <span class="journal-entry-tag">{{ .LinkTitle }}</span>
+                {{ end }}
+            </div>
+            <time class="journal-entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
         </div>
     </a>
 </article>

@@ -7,7 +7,7 @@
 
     {{ if eq $paginator.PageNumber 1 }}
         <section class="journal-intro" aria-labelledby="journal-title">
-            <div class="journal-intro-label">Personal journal <span>个人随笔</span></div>
+            <div class="journal-intro-label"><span class="journal-pixel-mark" aria-hidden="true"></span> Personal journal <span>个人随笔</span></div>
             <div class="journal-intro-body">
                 <h1 id="journal-title">{{ .Site.Title }}<span class="journal-title-dot" aria-hidden="true">.</span></h1>
                 <p>{{ strings.TrimPrefix "个人随笔 " .Site.Params.sidebar.subtitle }}</p>
@@ -17,30 +17,14 @@
     {{ end }}
 
     {{ with $entries }}
-        <section class="journal-latest" aria-labelledby="featured-title">
-            <div class="journal-section-heading">
-                {{ if eq $paginator.PageNumber 1 }}
-                    <h2 id="featured-title">最新文章</h2>
-                    <span>Latest entry</span>
-                {{ else }}
-                    <h2 id="featured-title">本页首篇</h2>
-                    <span>First entry</span>
-                {{ end }}
-            </div>
-            {{ partial "journal/feature.html" (index . 0) }}
-        </section>
-    {{ end }}
-    {{ $entries = after 1 $entries }}
-
-    {{ with $entries }}
         <section class="journal-recent" aria-labelledby="recent-title">
             <div class="journal-section-heading">
                 {{ if eq $paginator.PageNumber 1 }}
-                    <h2 id="recent-title">近期文章</h2>
-                    <span>Recent writing</span>
+                    <h2 id="recent-title">全部文章</h2>
+                    <span>Selected stories and notes</span>
                 {{ else }}
                     <h2 id="recent-title">更多文章</h2>
-                    <span>More writing</span>
+                    <span>More stories and notes</span>
                 {{ end }}
             </div>
             <div class="journal-grid">
