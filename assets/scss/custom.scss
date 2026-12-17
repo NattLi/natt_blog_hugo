@@ -21,16 +21,17 @@
     --journal-gutter: clamp(2rem, 5vw, 8rem);
     --journal-grid-gap: clamp(2rem, 3vw, 4.4rem);
     --journal-width: 144rem;
-    --journal-ink: #1d1d1b;
-    --journal-muted: #65645f;
-    --journal-line: #c9c7bf;
-    --journal-accent: #c63e25;
-    --body-background: #f6f5f0;
+    --journal-ink: #193d2b;
+    --journal-muted: #4b6653;
+    --journal-line: #afc8ae;
+    --journal-accent: #b9471d;
+    --journal-header: #deeed9;
+    --body-background: #edf6e8;
     --body-text-color: var(--journal-muted);
     --accent-color: var(--journal-ink);
     --accent-color-darker: var(--journal-accent);
     --card-background: var(--body-background);
-    --card-background-selected: #e9e7df;
+    --card-background-selected: #dcebd7;
     --card-text-color-main: var(--journal-ink);
     --card-text-color-secondary: var(--journal-muted);
     --card-text-color-tertiary: var(--journal-muted);
@@ -43,22 +44,31 @@
     --article-line-height: 1.85;
     --shadow-l1: none;
     --shadow-l2: 0 8px 24px rgb(0 0 0 / 0.12);
-    --blockquote-background-color: #eeece4;
+    --blockquote-background-color: #e1eedb;
+    --link-background-color: 75, 133, 86;
     --heading-border-size: 0px;
+    color-scheme: light;
 
     &[data-scheme="dark"] {
-        --journal-ink: #f3f1e9;
-        --journal-muted: #bcbab1;
-        --journal-line: #55544d;
-        --journal-accent: #ff795e;
-        --body-background: #22221f;
+        --journal-ink: #e9f4e3;
+        --journal-muted: #b2c7b2;
+        --journal-line: #47634c;
+        --journal-accent: #ff8955;
+        --journal-header: #213a2a;
+        --body-background: #192e21;
+        --body-text-color: var(--journal-muted);
+        --accent-color: var(--journal-ink);
+        --accent-color-darker: var(--journal-accent);
+        --accent-color-text: var(--body-background);
         --card-background: var(--body-background);
-        --card-background-selected: #35352f;
+        --card-background-selected: #294432;
         --card-text-color-main: var(--journal-ink);
         --card-text-color-secondary: var(--journal-muted);
         --card-text-color-tertiary: var(--journal-muted);
         --card-separator-color: var(--journal-line);
-        --blockquote-background-color: #30302a;
+        --blockquote-background-color: #243b2a;
+        --link-background-color: 128, 185, 132;
+        color-scheme: dark;
     }
 }
 
@@ -90,6 +100,7 @@
 }
 
 .journal-header {
+    background: var(--journal-header);
     border-bottom: 1px solid var(--journal-line);
 }
 

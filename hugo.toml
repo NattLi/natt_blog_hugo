@@ -41,6 +41,10 @@ enableRobotsTXT = true
     mainSections = ["post"]
     rssFullContent = true
     description = "Natt's Blog."
+
+    [params.colorScheme]
+        default = "light"
+        toggle = true
     
     [params.sidebar]
         avatar = "/images/avatar.jpg"
