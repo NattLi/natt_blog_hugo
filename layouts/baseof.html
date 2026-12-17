@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}" dir="{{ default `ltr` .Language.Direction }}">
+    <head>
+        {{- partial "head/head.html" . -}}
+        {{- block "head" . -}}{{ end }}
+    </head>
+    <body class="journal-site {{ block `body-class` . }}{{ end }}">
+        {{- partial "head/colorScheme" . -}}
+        <a class="skip-link" href="#main-content">跳到正文</a>
+        {{ partial "site-header.html" . }}
+        <div class="site-layout">
+            <main class="main" id="main-content">
+                {{- block "main" . }}{{- end }}
+            </main>
+            {{- block "right-sidebar" . -}}{{ end }}
+        </div>
+        {{ partial "footer/include.html" . }}
+    </body>
+</html>

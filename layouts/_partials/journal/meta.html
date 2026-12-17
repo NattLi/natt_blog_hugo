@@ -1,0 +1,10 @@
+<div class="journal-entry-meta">
+    <span class="journal-entry-category">
+        {{- with .GetTerms "categories" -}}
+            {{- (index . 0).LinkTitle -}}
+        {{- else -}}
+            随笔
+        {{- end -}}
+    </span>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+</div>

@@ -1,0 +1,17 @@
+<header class="journal-header">
+    <div class="journal-header-inner">
+        <a class="journal-mark" href="{{ .Site.Home.RelPermalink }}" aria-label="{{ .Site.Title }} 首页">
+            <span aria-hidden="true">N<span class="journal-mark-dot">.</span></span>
+        </a>
+        <nav class="journal-navigation" aria-label="主导航">
+            {{ $current := . }}
+            {{ range .Site.Menus.main }}
+                {{ $active := or (eq $current.RelPermalink .URL) (and $current.IsHome (eq .Identifier "home")) }}
+                <a href="{{ .URL | relURL }}"{{ if $active }} class="is-current" aria-current="page"{{ end }}>{{ .Name }}</a>
+            {{ end }}
+        </nav>
+        <button id="dark-mode-toggle" class="scheme-toggle" type="button" aria-label="切换明暗模式" title="切换明暗模式">
+            <span class="scheme-icon" aria-hidden="true"></span>
+        </button>
+    </div>
+</header>

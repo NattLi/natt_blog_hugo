@@ -1,0 +1,18 @@
+{{ $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) }}
+<article class="journal-feature{{ if not $image }} journal-feature-text{{ end }}">
+    <a href="{{ .RelPermalink }}">
+        <div class="journal-feature-copy">
+            {{ partial "journal/meta.html" . }}
+            <h3>{{ .Title }}</h3>
+            {{ with .Description | default (.Summary | plainify | htmlUnescape | truncate 100) }}
+                <p>{{ . }}</p>
+            {{ end }}
+            <span class="journal-read-link">阅读全文 <span aria-hidden="true">↗</span></span>
+        </div>
+        {{ with $image }}
+            <div class="journal-feature-image">
+                <img src="{{ .Permalink }}" alt="" fetchpriority="high">
+            </div>
+        {{ end }}
+    </a>
+</article>

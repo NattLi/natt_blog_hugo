@@ -1,0 +1,14 @@
+{{ $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) }}
+<article class="journal-entry{{ if not $image }} journal-entry-text{{ end }}">
+    <a href="{{ .RelPermalink }}">
+        {{ with $image }}
+            <div class="journal-entry-image">
+                <img src="{{ .Permalink }}" alt="" loading="lazy" decoding="async">
+            </div>
+        {{ end }}
+        <div class="journal-entry-copy">
+            {{ partial "journal/meta.html" . }}
+            <h3>{{ .Title }}</h3>
+        </div>
+    </a>
+</article>

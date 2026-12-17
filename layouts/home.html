@@ -1,0 +1,45 @@
+{{ define "body-class" }}journal-home{{ end }}
+
+{{ define "main" }}
+    {{ $pages := where .Site.RegularPages "Section" "in" .Site.Params.mainSections }}
+    {{ $paginator := .Paginate $pages.ByDate.Reverse }}
+    {{ $entries := $paginator.Pages }}
+
+    {{ if eq $paginator.PageNumber 1 }}
+        <section class="journal-intro" aria-labelledby="journal-title">
+            <div class="journal-intro-label">Personal journal <span>个人随笔</span></div>
+            <div class="journal-intro-body">
+                <h1 id="journal-title">{{ .Site.Title }}<span class="journal-title-dot" aria-hidden="true">.</span></h1>
+                <p>{{ strings.TrimPrefix "个人随笔 " .Site.Params.sidebar.subtitle }}</p>
+            </div>
+        </section>
+
+        {{ with index $entries 0 }}
+            <section class="journal-latest" aria-labelledby="latest-title">
+                <div class="journal-section-heading">
+                    <h2 id="latest-title">最新文章</h2>
+                    <span>Latest entry</span>
+                </div>
+                {{ partial "journal/feature.html" . }}
+            </section>
+        {{ end }}
+        {{ $entries = after 1 $entries }}
+    {{ end }}
+
+    {{ with $entries }}
+        <section class="journal-recent" aria-labelledby="recent-title">
+            <div class="journal-section-heading">
+                <h2 id="recent-title">近期文章</h2>
+                <span>Recent writing</span>
+            </div>
+            <div class="journal-grid">
+                {{ range . }}
+                    {{ partial "journal/entry.html" . }}
+                {{ end }}
+            </div>
+        </section>
+    {{ end }}
+
+    {{ partial "pagination.html" . }}
+    {{ partialCached "footer/footer" . }}
+{{ end }}

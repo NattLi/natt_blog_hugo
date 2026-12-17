@@ -7,7 +7,7 @@ hasCJKLanguage = true
 enableRobotsTXT = true
 
 [pagination]
-    pagerSize = 5
+    pagerSize = 8
 
 [permalinks]
     post = "/posts/:contentbasename/"
